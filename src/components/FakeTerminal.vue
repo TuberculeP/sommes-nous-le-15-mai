@@ -8,29 +8,29 @@ let intervalId = null
 const calculations = [
   () => `Analyzing temporal flux... ${Math.random().toFixed(8)}`,
   () => `Checking calendar.sys... [OK]`,
-  () => `Loading friday_detector_v${Math.floor(Math.random() * 99)}.dll`,
-  () => `Parsing weekday matrix: [${Array(7).fill(0).map(() => Math.random().toFixed(2)).join(', ')}]`,
+  () => `Loading may15_detector_v${Math.floor(Math.random() * 99)}.dll`,
+  () => `Parsing date matrix: [2026, 05, 15, ${Math.random().toFixed(2)}]`,
   () => `Quantum date verification: ${Math.random() > 0.5 ? 'STABLE' : 'FLUCTUATING'}`,
-  () => `Synchronizing with atomic clock... ${Date.now()}ms`,
-  () => `Running deep_friday_analysis()... iteration ${Math.floor(Math.random() * 9999)}`,
-  () => `Calculating probability: ${(Math.random() * 100).toFixed(6)}%`,
-  () => `Scanning parallel universes for friday status...`,
+  () => `Synchronizing with Steam release servers... ${Date.now()}ms`,
+  () => `Running expedition_33_countdown()... iteration ${Math.floor(Math.random() * 9999)}`,
+  () => `Calculating hype level: ${(Math.random() * 100).toFixed(6)}%`,
+  () => `Scanning parallel universes for release date...`,
   () => `Hash: ${Math.random().toString(36).substring(2, 15)}${Math.random().toString(36).substring(2, 15)}`,
-  () => `Verifying result against blockchain...`,
+  () => `Verifying against Steam database...`,
   () => `Temporal coordinates: [${Math.random().toFixed(4)}, ${Math.random().toFixed(4)}, ${Math.random().toFixed(4)}]`,
-  () => `Cross-referencing with NASA calendar API...`,
-  () => `Decrypting day_of_week cipher: ██████████ 100%`,
+  () => `Cross-referencing with Sandfall Interactive API...`,
+  () => `Decrypting release_date cipher: ██████████ 100%`,
   () => `Memory allocated: ${Math.floor(Math.random() * 9999)}MB`,
-  () => `Processing batch #${Math.floor(Math.random() * 999999)}`,
-  () => `Consulting ancient friday prophecies...`,
+  () => `Processing expedition #${Math.floor(Math.random() * 33)}`,
+  () => `Consulting ancient Clair Obscur prophecies...`,
   () => `Neural network confidence: ${(Math.random() * 100).toFixed(4)}%`,
   () => `Validating spacetime continuum...`,
-  () => `Friday detection algorithm v4.2.0 initialized`,
-  () => `Pinging friday-verification-server.com... ${Math.floor(Math.random() * 50)}ms`,
-  () => `Compiling results from ${Math.floor(Math.random() * 50)} satellites...`,
-  () => `Entropy level: ${Math.random().toFixed(12)}`,
+  () => `May 15th detection algorithm v33.0 initialized`,
+  () => `Pinging store.steampowered.com... ${Math.floor(Math.random() * 50)}ms`,
+  () => `Compiling results from ${Math.floor(Math.random() * 50)} game servers...`,
+  () => `Expedition member count: ${Math.floor(Math.random() * 33)}`,
   () => `Running Monte Carlo simulation #${Math.floor(Math.random() * 10000)}`,
-  () => `Fetching data from CERN temporal database...`,
+  () => `Fetching data from Expedition 33 database...`,
 ]
 
 function addLine() {
@@ -65,7 +65,7 @@ onUnmounted(() => {
       <span class="terminal-dot red"></span>
       <span class="terminal-dot yellow"></span>
       <span class="terminal-dot green"></span>
-      <span class="terminal-title">friday_detector.exe</span>
+      <span class="terminal-title">may15_detector.exe</span>
     </div>
     <div ref="terminalRef" class="terminal-body">
       <TransitionGroup name="line">

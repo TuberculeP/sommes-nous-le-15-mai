@@ -3,30 +3,29 @@ import { ref } from 'vue'
 import DiscoverButton from './components/DiscoverButton.vue'
 import FakeTerminal from './components/FakeTerminal.vue'
 import Countdown from './components/Countdown.vue'
-import FridayCelebration from './components/FridayCelebration.vue'
+import MayCelebration from './components/MayCelebration.vue'
 
 const state = ref('initial') // 'initial' | 'suspense' | 'result'
-const isFriday = ref(false)
+const dateStatus = ref('before') // 'before' | 'today' | 'released'
 
-function checkIfFriday() {
-  const today = new Date()
-  return today.getDay() === 5
+const RELEASE_DATE = new Date(2026, 4, 15, 0, 0, 0, 0)
+
+function checkDateStatus() {
+  const now = new Date()
+  const releaseDay = new Date(2026, 4, 15)
+  const dayAfterRelease = new Date(2026, 4, 16)
+
+  if (now >= dayAfterRelease) {
+    return 'released'
+  } else if (now >= releaseDay) {
+    return 'today'
+  }
+  return 'before'
 }
 
-function getMillisecondsUntilFriday() {
+function getMillisecondsUntilMay15() {
   const now = new Date()
-  const dayOfWeek = now.getDay()
-
-  let daysUntilFriday = (5 - dayOfWeek + 7) % 7
-  if (daysUntilFriday === 0 && now.getHours() >= 0) {
-    daysUntilFriday = 7
-  }
-
-  const nextFriday = new Date(now)
-  nextFriday.setDate(now.getDate() + daysUntilFriday)
-  nextFriday.setHours(0, 0, 0, 0)
-
-  return nextFriday.getTime() - now.getTime()
+  return Math.max(0, RELEASE_DATE.getTime() - now.getTime())
 }
 
 async function onDiscover() {
@@ -34,20 +33,20 @@ async function onDiscover() {
 
   await new Promise(resolve => setTimeout(resolve, 4000))
 
-  isFriday.value = checkIfFriday()
+  dateStatus.value = checkDateStatus()
   state.value = 'result'
 }
 
 function reset() {
   state.value = 'initial'
-  isFriday.value = false
+  dateStatus.value = 'before'
 }
 </script>
 
 <template>
   <div class="container">
     <template v-if="state === 'initial'">
-      <h1 class="title">Est-ce que nous sommes vendredi ?</h1>
+      <h1 class="title">Est-ce que nous sommes le 15 mai ?</h1>
       <DiscoverButton @click="onDiscover" />
     </template>
 
@@ -59,14 +58,14 @@ function reset() {
     </template>
 
     <template v-else-if="state === 'result'">
-      <template v-if="isFriday">
-        <FridayCelebration />
+      <template v-if="dateStatus === 'today' || dateStatus === 'released'">
+        <MayCelebration :is-released="dateStatus === 'released'" />
       </template>
       <template v-else>
-        <div class="not-friday">
+        <div class="not-may">
           <h1 class="sad-title">Non... 😢</h1>
-          <p class="patience">Patience, vendredi arrive dans :</p>
-          <Countdown :get-milliseconds="getMillisecondsUntilFriday" />
+          <p class="patience">Patience, le 15 mai 2026 arrive dans :</p>
+          <Countdown :get-milliseconds="getMillisecondsUntilMay15" />
           <button class="retry-btn" @click="reset">Réessayer</button>
         </div>
       </template>
@@ -106,7 +105,7 @@ function reset() {
   margin: 0;
 }
 
-.not-friday {
+.not-may {
   display: flex;
   flex-direction: column;
   align-items: center;
